@@ -33,16 +33,13 @@ To improve program enrollment, NLA ran a promotion between **February and April 
 
 Full detail, supporting charts, caveats, and recommendations are in **[docs/findings.md](docs/findings.md)**.
 
-<!-- Optionally embed 2-3 charts here, for example:
 ![Churn by tenure](plots/eda/churn_by_tenure.png)
 ![Quarterly flights](plots/eda/quarterly_flight_trends.png)
--->
 
 ---
 
 ## Power BI Dashboard
 
-<!-- VERIFY: confirm page names, slicers, and measures match the final .pbix, then add screenshots. -->
 
 The dashboard (`powerbi/airline_loyalty_dashboard.pbix`) is built on a star schema: `Fact_FlightActivity` (customer-month grain), `Dim_Customer`, and `Dim_Calendar` (marked as the date table). Pages map to the five business questions:
 
@@ -54,9 +51,7 @@ The dashboard (`powerbi/airline_loyalty_dashboard.pbix`) is built on a star sche
 
 Slicers: Year, Province, Loyalty Card, Enrollment Type.
 
-<!-- Add screenshots, for example:
 ![Executive Overview](docs/images/dashboard_executive_overview.png)
--->
 
 ---
 
@@ -120,7 +115,7 @@ Every decision, with its rationale, is documented in [docs/cleaning_log.md](docs
 | Issue | Decision |
 |-------|----------|
 | 1,922 exact duplicate rows in flight activity | Removed (392,936 to 391,014 rows) |
-| Missing salaries <!-- VERIFY: ~4,238 rows (~25%) --> and negative salaries <!-- VERIFY: 20 rows --> | Original values kept; flagged with `salary_is_missing` and `salary_is_suspicious` rather than imputed or altered |
+| Missing salaries and negative salaries | Original values kept; flagged with `salary_is_missing` and `salary_is_suspicious` rather than imputed or altered |
 | 1,735 postal codes failing the Canadian `A1A 1A1` format | Set to `NULL` in the clean table; flagged with `postal_code_is_valid`; raw values preserved |
 | Enrollment/cancellation stored as separate year and month fields | Combined into proper dates (first of month) |
 | No churn field in the source | `Is_Churned` derived from presence of a cancellation date |
@@ -139,6 +134,7 @@ airline-loyalty-analytics/
 |   |-- processed/           # dim_calendar, dim_customer, fact_flight_activity (generated)
 |   `-- loyalty.db           # SQLite database (generated)
 |-- docs/
+    |-- images/              # Dashboard and EDA screenshots
 |   |-- cleaning_log.md      # Every cleaning decision and rationale
 |   |-- findings.md          # Full analysis write-up
 |   `-- project_structure.txt
@@ -155,12 +151,13 @@ airline-loyalty-analytics/
 |   |-- export.py            # Power BI exports
 |   |-- ingest.py            # CSV to SQLite
 |   |-- investigate.py
+|   |-- stats_tests.py
 |   `-- validate.py          # Data quality checks
 |-- main.py                  # Runs the full pipeline
-`-- README.md
+|-- README.md
+`-- requirements.txt
 ```
 
-<!-- VERIFY: update this tree if you add src/stats_tests.py, requirements.txt, or specific .sql files. -->
 
 ---
 
@@ -176,7 +173,6 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-<!-- VERIFY: Python version used (for example, Python 3.11+). -->
 
 **2. Add the raw data**
 
@@ -204,7 +200,6 @@ This builds `data/loyalty.db`, writes the Power BI tables to `data/processed/`, 
 python -m src.stats_tests
 ```
 
-<!-- VERIFY: only keep step 4 if you save the script as src/stats_tests.py. -->
 
 **5. Open the dashboard**
 
